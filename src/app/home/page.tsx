@@ -1,6 +1,6 @@
 'use client'
 
-import { Bell, HelpCircle, LogOut, MessageSquare, User as UserIcon } from "lucide-react"
+import { Bell, BrainCircuit, HelpCircle, LogOut, MessageSquare, User as UserIcon } from "lucide-react"
 import Link from "next/link"
 import { useSearchParams } from "next/navigation"
 
@@ -68,7 +68,7 @@ export default function HomePage() {
             </p>
         </div>
 
-        <div className="grid w-full max-w-4xl grid-cols-1 gap-6 md:grid-cols-3">
+        <div className="grid w-full max-w-6xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           <Card className="transform transition-transform duration-300 hover:scale-105 hover:shadow-2xl">
             <CardContent className="flex flex-col items-center justify-center gap-2 p-6">
               <HelpCircle className="h-12 w-12 text-accent" />
@@ -91,6 +91,14 @@ export default function HomePage() {
               <h3 className="font-headline text-xl font-semibold">Consult</h3>
               <p className="text-muted-foreground">Connect with experts for a consultation.</p>
               <Button className="mt-4 w-full font-bold">Start Chat</Button>
+            </CardContent>
+          </Card>
+          <Card className="transform transition-transform duration-300 hover:scale-105 hover:shadow-2xl">
+            <CardContent className="flex flex-col items-center justify-center gap-2 p-6">
+              <BrainCircuit className="h-12 w-12 text-accent" />
+              <h3 className="font-headline text-xl font-semibold">GI Questions</h3>
+              <p className="text-muted-foreground">Practice for interviews and exams.</p>
+              <Button className="mt-4 w-full font-bold">Start Practice</Button>
             </CardContent>
           </Card>
         </div>
