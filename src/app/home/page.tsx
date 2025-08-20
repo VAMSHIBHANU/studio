@@ -74,7 +74,9 @@ export default function HomePage() {
               <HelpCircle className="h-12 w-12 text-accent" />
               <h3 className="font-headline text-xl font-semibold">What do you want</h3>
               <p className="text-muted-foreground">Find skills or knowledge you're looking for.</p>
-              <Button className="mt-4 w-full font-bold">Explore</Button>
+              <Link href="/skills" className="mt-4 w-full">
+                <Button className="w-full font-bold">Explore</Button>
+              </Link>
             </CardContent>
           </Card>
           <Card className="transform transition-transform duration-300 hover:scale-105 hover:shadow-2xl">
