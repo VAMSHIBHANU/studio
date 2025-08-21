@@ -92,7 +92,9 @@ export default function HomePage() {
               <MessageSquare className="h-12 w-12 text-accent" />
               <h3 className="font-headline text-xl font-semibold">Consult</h3>
               <p className="text-muted-foreground">Connect with experts for a consultation.</p>
-              <Button className="mt-4 w-full font-bold">Start Chat</Button>
+              <Link href="/consult" className="mt-4 w-full">
+                <Button className="w-full font-bold">Consult Now</Button>
+              </Link>
             </CardContent>
           </Card>
           <Card className="transform transition-transform duration-300 hover:scale-105 hover:shadow-2xl">
