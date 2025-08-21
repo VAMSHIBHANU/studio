@@ -69,46 +69,42 @@ export default function ForgotPasswordPage() {
     router.push("/")
   }
   
-  const renderStep = () => {
-    switch (step) {
-      case "email":
-        return (
-          <Form {...emailForm}>
-            <form onSubmit={emailForm.handleSubmit(handleEmailSubmit)} className="space-y-6">
-              <FormField control={emailForm.control} name="email" render={({ field }) => (
-                <FormItem><FormLabel>Email</FormLabel><FormControl><Input type="email" placeholder="you@example.com" {...field} /></FormControl><FormMessage /></FormItem>
-              )} />
-              <Button type="submit" className="w-full font-bold">Get OTP</Button>
-            </form>
-          </Form>
-        )
-      case "otp":
-        return (
-          <Form {...otpForm}>
-            <form onSubmit={otpForm.handleSubmit(handleOtpSubmit)} className="space-y-6">
-              <FormField control={otpForm.control} name="otp" render={({ field }) => (
-                <FormItem><FormLabel>OTP</FormLabel><FormControl><Input placeholder="Enter 6-digit OTP" {...field} /></FormControl><FormMessage /></FormItem>
-              )} />
-              <Button type="submit" className="w-full font-bold">Verify OTP</Button>
-            </form>
-          </Form>
-        )
-      case "password":
-        return (
-          <Form {...passwordForm}>
-            <form onSubmit={passwordForm.handleSubmit(handlePasswordSubmit)} className="space-y-4">
-              <FormField control={passwordForm.control} name="newPassword" render={({ field }) => (
-                <FormItem><FormLabel>New Password</FormLabel><FormControl><Input type="password" placeholder="••••••••" {...field} /></FormControl><FormMessage /></FormItem>
-              )} />
-              <FormField control={passwordForm.control} name="confirmPassword" render={({ field }) => (
-                <FormItem><FormLabel>Confirm New Password</FormLabel><FormControl><Input type="password" placeholder="••••••••" {...field} /></FormControl><FormMessage /></FormItem>
-              )} />
-              <Button type="submit" className="w-full font-bold">Submit</Button>
-            </form>
-          </Form>
-        )
-    }
-  }
+  const renderEmailForm = () => (
+    <Form {...emailForm}>
+      <form onSubmit={emailForm.handleSubmit(handleEmailSubmit)} className="space-y-6">
+        <FormField control={emailForm.control} name="email" render={({ field }) => (
+          <FormItem><FormLabel>Email</FormLabel><FormControl><Input type="email" placeholder="you@example.com" {...field} /></FormControl><FormMessage /></FormItem>
+        )} />
+        <Button type="submit" className="w-full font-bold">Get OTP</Button>
+      </form>
+    </Form>
+  )
+
+  const renderOtpForm = () => (
+    <Form {...otpForm}>
+      <form onSubmit={otpForm.handleSubmit(handleOtpSubmit)} className="space-y-6">
+        <FormField control={otpForm.control} name="otp" render={({ field }) => (
+          <FormItem><FormLabel>OTP</FormLabel><FormControl><Input placeholder="Enter 6-digit OTP" {...field} /></FormControl><FormMessage /></FormItem>
+        )} />
+        <Button type="submit" className="w-full font-bold">Verify OTP</Button>
+      </form>
+    </Form>
+  )
+
+  const renderPasswordForm = () => (
+    <Form {...passwordForm}>
+      <form onSubmit={passwordForm.handleSubmit(handlePasswordSubmit)} className="space-y-4">
+        <FormField control={passwordForm.control} name="newPassword" render={({ field }) => (
+          <FormItem><FormLabel>New Password</FormLabel><FormControl><Input type="password" placeholder="••••••••" {...field} /></FormControl><FormMessage /></FormItem>
+        )} />
+        <FormField control={passwordForm.control} name="confirmPassword" render={({ field }) => (
+          <FormItem><FormLabel>Confirm New Password</FormLabel><FormControl><Input type="password" placeholder="••••••••" {...field} /></FormControl><FormMessage /></FormItem>
+        )} />
+        <Button type="submit" className="w-full font-bold">Submit</Button>
+      </form>
+    </Form>
+  )
+  
 
   return (
     <main className="flex min-h-screen w-full items-center justify-center bg-background p-4">
@@ -122,7 +118,9 @@ export default function ForgotPasswordPage() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          {renderStep()}
+          {step === 'email' && renderEmailForm()}
+          {step === 'otp' && renderOtpForm()}
+          {step === 'password' && renderPasswordForm()}
         </CardContent>
         <CardFooter className="flex justify-center">
           <Link href="/" className="text-sm font-semibold text-primary hover:underline">
